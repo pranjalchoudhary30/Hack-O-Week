@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Catalogue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Project 11</p>
+                <h1>Library Book Catalogue</h1>
+                <p class="lead">Manage a growing collection, search quickly, and keep track of available titles with a cleaner dashboard.</p>
+            </div>
+            <div class="stats">
+                <article>
+                    <span id="bookCount">0</span>
+                    <small>Total Books</small>
+                </article>
+                <article>
+                    <span id="visibleCount">0</span>
+                    <small>Search Results</small>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Add Book</h2>
+            <form id="bookForm" class="form-grid">
+                <input id="titleInput" type="text" placeholder="Book title" required>
+                <input id="authorInput" type="text" placeholder="Author name" required>
+                <input id="genreInput" type="text" placeholder="Genre">
+                <button type="submit">Add To Catalogue</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="toolbar">
+                <h2>Catalogue</h2>
+                <input id="searchInput" type="text" placeholder="Search by title or author">
+            </div>
+            <div id="emptyState" class="empty hidden">No books match your search.</div>
+            <div id="bookList" class="book-list"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

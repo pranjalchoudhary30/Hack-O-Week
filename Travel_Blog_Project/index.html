@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Travel Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Wanderlust</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Explore the World</h1>
+            <p>Discover new places, cultures, and experiences.</p>
+            <a href="#destinations" class="btn">Start Your Journey</a>
+        </div>
+    </header>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="section">
+        <div class="container">
+            <h2 class="section-title">Popular Destinations</h2>
+            <div class="destinations-grid">
+                <div class="card">
+                    <img src="images/paris.png" alt="Paris">
+                    <div class="card-content">
+                        <h3>Paris, France</h3>
+                        <p>Experience the city of love, art, and culture. Visit the Eiffel Tower and enjoy authentic
+                            croissants.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/kyoto.png" alt="Kyoto">
+                    <div class="card-content">
+                        <h3>Kyoto, Japan</h3>
+                        <p>Immerse yourself in history with ancient temples, traditional tea houses, and beautiful
+                            cherry blossoms.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/bali.png" alt="Bali">
+                    <div class="card-content">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Relax on pristine beaches, explore lush rice terraces, and discover a vibrant spiritual
+                            culture.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/new_york.png" alt="New York">
+                    <div class="card-content">
+                        <h3>New York, USA</h3>
+                        <p>The city that never sleeps. Visit Times Square, Central Park, and enjoy world-class dining
+                            and entertainment.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/cape_town.png" alt="Cape Town">
+                    <div class="card-content">
+                        <h3>Cape Town, South Africa</h3>
+                        <p>Discover the stunning Table Mountain, beautiful beaches, and rich history of this coastal
+                            city.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rome">
+                    <div class="card-content">
+                        <h3>Rome, Italy</h3>
+                        <p>Walk through history in the Eternal City. Visit the Colosseum, Vatican City, and enjoy
+                            authentic Italian pasta.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <p>Welcome to Wanderlust! We are passionate travelers dedicated to sharing our adventures and tips to
+                    help you plan your perfect getaway. Whether you're looking for a relaxing beach vacation or an
+                    adventurous mountain trek, we have something for everyone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-block">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Wanderlust Travel Blog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

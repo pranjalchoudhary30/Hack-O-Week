@@ -1,0 +1,132 @@
+/* ==========================================
+   CUSTOM CURSOR - REMOVE DEFAULT CURSORS
+   ========================================== */
+
+/* Universal cursor removal */
+* {
+  cursor: none !important;
+}
+
+/* Specific element targeting */
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video,
+button,
+input,
+select,
+textarea {
+  cursor: none !important;
+}
+
+/* Interactive elements */
+button,
+a,
+a:link,
+a:visited,
+a:hover,
+a:active,
+[role="button"],
+[onclick],
+[tabindex],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: none !important;
+}
+
+/* Pseudo elements */
+*::before,
+*::after {
+  cursor: none !important;
+}
+
+/* Classes that might have cursor styles */
+.btn,
+.button,
+.link,
+.clickable,
+.interactive,
+.hover,
+.pointer {
+  cursor: none !important;
+}

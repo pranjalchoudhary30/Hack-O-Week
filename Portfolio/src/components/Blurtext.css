@@ -1,0 +1,9 @@
+.blur-text-container {
+  display: inline-block;
+}
+
+.blur-text-segment {
+  display: inline-block;
+  transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+  will-change: opacity, filter, transform;
+}

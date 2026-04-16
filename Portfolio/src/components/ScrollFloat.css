@@ -1,0 +1,21 @@
+.scroll-float {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  margin: 0;
+  min-height: 100px;
+}
+
+.scroll-float-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+}
+
+.scroll-float .char {
+  display: inline-block;
+  will-change: transform, opacity;
+  white-space: pre;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Undo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Project 16</p>
+                <h1>Task Manager Undo</h1>
+                <p class="lead">A richer front-end prototype showing action history, undo, redo, and progress tracking with a stronger presentation.</p>
+            </div>
+            <div class="hero-card">
+                <small>Action Status</small>
+                <strong id="statusText">Ready for a new action</strong>
+            </div>
+        </section>
+
+        <section class="panel controls">
+            <input id="actionInput" type="text" placeholder="Enter task or action">
+            <button id="addButton" type="button">Add Action</button>
+            <button id="undoButton" type="button" class="secondary">Undo</button>
+            <button id="redoButton" type="button" class="ghost">Redo</button>
+        </section>
+
+        <section class="panel split">
+            <div>
+                <div class="panel-head">
+                    <h2>Action Stack</h2>
+                    <span id="actionCount">0 items</span>
+                </div>
+                <ul id="actionList" class="stack-list"></ul>
+            </div>
+            <div>
+                <div class="panel-head">
+                    <h2>Redo Stack</h2>
+                    <span id="redoCount">0 items</span>
+                </div>
+                <ul id="redoList" class="stack-list"></ul>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

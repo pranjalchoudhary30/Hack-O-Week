@@ -1,0 +1,54 @@
+.comic-text {
+  font-family: 'Space Grotesk', 'Comic Sans MS', 'Comic Neue', cursive, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  display: inline-block;
+  position: relative;
+  
+  /* Multiple text shadows for comic effect */
+  text-shadow: 
+    3px 3px 0 var(--shadow-color, #000),
+    -1px -1px 0 var(--shadow-color, #000),
+    1px -1px 0 var(--shadow-color, #000),
+    -1px 1px 0 var(--shadow-color, #000),
+    1px 1px 0 var(--shadow-color, #000),
+    4px 4px 0 rgba(0, 0, 0, 0.3),
+    5px 5px 0 rgba(0, 0, 0, 0.2),
+    6px 6px 0 rgba(0, 0, 0, 0.1);
+  
+  /* Transform for dynamic effect */
+  transform-style: preserve-3d;
+  
+  /* Slight skew for comic book feel */
+  transform: skewY(-2deg);
+  
+  /* Smooth transitions */
+  transition: all 0.3s ease;
+}
+
+.comic-text:hover {
+  transform: skewY(-2deg) scale(1.05);
+  text-shadow: 
+    4px 4px 0 var(--shadow-color, #000),
+    -1px -1px 0 var(--shadow-color, #000),
+    1px -1px 0 var(--shadow-color, #000),
+    -1px 1px 0 var(--shadow-color, #000),
+    1px 1px 0 var(--shadow-color, #000),
+    5px 5px 0 rgba(0, 0, 0, 0.4),
+    6px 6px 0 rgba(0, 0, 0, 0.3),
+    7px 7px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Optional: Add comic book outline effect */
+.comic-text::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 0.3);
+  text-stroke: 2px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,46 @@
+@keyframes line-shadow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% -100%;
+  }
+}
+
+/* Only apply to elements with line-shadow-text class */
+.line-shadow-text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  isolation: isolate;
+}
+
+/* The shadow effect - only on .line-shadow-text elements */
+.line-shadow-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0.03em;
+  left: 0.03em;
+  z-index: -1;
+  background-image: linear-gradient(
+    45deg,
+    transparent 48%,
+    var(--shadow-color) 48%,
+    var(--shadow-color) 52%,
+    transparent 52%
+  );
+  background-size: 0.08em 0.08em;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: line-shadow 12s linear infinite;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Ensure other text doesn't get affected */
+h2:not(.line-shadow-text)::after,
+p:not(.line-shadow-text)::after {
+  display: none !important;
+}

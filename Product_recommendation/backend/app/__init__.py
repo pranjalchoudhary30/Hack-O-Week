@@ -1,0 +1,3 @@
+"""
+ShopSense AI - Backend Package
+"""

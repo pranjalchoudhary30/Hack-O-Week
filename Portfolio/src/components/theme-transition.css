@@ -1,0 +1,72 @@
+/* View Transition API styles for smooth theme transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Optional: Add smooth transitions for color changes */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Light mode styles */
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+}
+
+/* Dark mode styles */
+.dark {
+  --background: #05070d;
+  --foreground: #ffffff;
+}
+
+/* Prevent transition on page load */
+.no-transition * {
+  transition: none !important;
+}
+
+/* COMPREHENSIVE CURSOR REMOVAL - Hide default cursor everywhere */
+*,
+*::before,
+*::after,
+button,
+a,
+input,
+textarea,
+select,
+label,
+[role="button"],
+[onclick],
+.dock-item,
+.interactive,
+div[style*="cursor"],
+span[style*="cursor"] {
+  cursor: none !important;
+}
+
+/* Force cursor none on body and html */
+html,
+body {
+  cursor: none !important;
+}
+
+/* Additional specificity for stubborn elements */
+button:hover,
+a:hover,
+[role="button"]:hover {
+  cursor: none !important;
+}

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nebula Hack 2026 | System_Access</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; background: #000; color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #root { min-height: 100vh; position: relative; }
+
+        /* --- INITIAL RADAR LOADER --- */
+        .loader-container {
+            position: fixed; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; background: #000;
+            z-index: 9999; transition: opacity 0.8s ease-in-out;
+        }
+        .loader-container.fade-out { opacity: 0; pointer-events: none; }
+
+        .loader {
+            position: relative; width: 150px; height: 150px; background: #212121;
+            border-radius: 50%; box-shadow: inset 0px 0px 7px seagreen; border: 1px solid seagreen;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .loader::before { content: ""; position: absolute; inset: 20px; border: 1px solid seagreen; border-radius: 50%; box-shadow: inset 0px 0px 5px seagreen; }
+        .loader::after { content: ""; position: absolute; width: 50px; height: 50px; border-radius: 50%; border: 1px solid seagreen; box-shadow: inset 0px 0px 3px seagreen; }
+        .loader span {
+            position: absolute; top: 50%; left: 50%; width: 100%; height: 100%;
+            background: transparent; transform-origin: top left; animation: radar81 2s linear infinite;
+            box-shadow: -25px -75px 30px -50px seagreen; border-top: 2px solid #2e8b57;
+        }
+        @keyframes radar81 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .dot { width: 5px; height: 5px; position: absolute; border-radius: 9999px; background: #fff; box-shadow: 0 0 10px #00ff41; animation: fly 32s linear infinite; }
+        #dot-1 { --dot-start-top: 100px; --dot-start-left: 140px; --dot-end-top: 130px; --dot-end-left: 20px; }
+        #dot-2 { --dot-start-top: 100px; --dot-start-left: 0px; --dot-end-top: -3px; --dot-end-left: 90px; }
+        #dot-3 { --dot-start-top: 100px; --dot-start-left: 105px; --dot-end-top: 18px; --dot-end-left: 18px; }
+        #dot-4 { --dot-start-top: 110px; --dot-start-left: 150px; --dot-end-top: 140px; --dot-end-left: 30px; }
+        #dot-5 { --dot-start-top: -5px; --dot-start-left: 85px; --dot-end-top: 125px; --dot-end-left: 120px; }
+        @keyframes fly { 0% { top: var(--dot-start-top); left: var(--dot-start-left); } 100% { top: var(--dot-end-top); left: var(--dot-end-left); } }
+
+        /* --- SUBMIT LOADER (THEMED) --- */
+        .submit-loader-wrapper { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 25px; padding: 12px; }
+        .submit-loader-ring { width: 20px; height: 20px; border-radius: 50%; animation: loader-rotate 1.5s linear infinite; }
+        @keyframes loader-rotate {
+            0% { transform: rotate(90deg); box-shadow: 0 1px 1px #fff inset, 0 3px 5px #00ff41 inset, 0 4px 4px #004411 inset; }
+            50% { transform: rotate(270deg); background: #004411; box-shadow: 0 1px 1px #fff inset, 0 3px 5px #00ff41 inset, 0 4px 4px #fbef19 inset; }
+            100% { transform: rotate(450deg); box-shadow: 0 1px 1px #fff inset, 0 3px 5px #00ff41 inset, 0 4px 4px #00ff41 inset; }
+        }
+        .loader-letter { display: inline-block; opacity: 0.4; animation: loader-letter-anim 2s infinite; color: #00ff41; font-weight: bold; }
+        @keyframes loader-letter-anim { 0%, 100% { opacity: 0.4; transform: translateY(0); } 20% { opacity: 1; transform: scale(1.15); } 40% { opacity: 0.7; } }
+
+        /* --- ORIGINAL STYLING --- */
+        .background-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+        body::after {
+            content: " "; display: block; position: fixed; top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(0, 255, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 255, 0, 0.02));
+            z-index: 1000; background-size: 100% 2px, 3px 100%; pointer-events: none;
+        }
+
+        .main-layout { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 40px 20px; position: relative; z-index: 2; }
+        .window-container { width: 100%; max-width: 400px; margin-top: 20px; border: 2px solid #00ff41; background: #000; box-shadow: 10px 10px 0px rgba(0, 255, 65, 0.2); }
+        .window-header { background: #00ff41; color: #000; padding: 4px 8px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 12px; text-transform: uppercase; }
+        .window-controls { display: flex; gap: 6px; }
+        .win-btn { width: 14px; height: 14px; border: 1px solid #000; display: flex; align-items: center; justify-content: center; font-size: 10px; cursor: pointer; }
+        .window-content { padding: 24px; background: rgba(0, 5, 0, 0.95); }
+        .fuzzy-canvas { display: block; max-width: 100%; height: auto; margin: 0 auto; filter: blur(0.3px); }
+        .typewriter { text-align: center; font-size: 14px; margin-top: 10px; color: #00ff41; }
+        label { display: block; margin-top: 15px; font-size: 11px; text-transform: uppercase; }
+        input, select { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 6px; border: 1px solid #00ff41; background: #000; color: #00ff41; outline: none; font-family: inherit; }
+        button.submit-btn { width: 100%; margin-top: 25px; padding: 12px; border: 1px solid #00ff41; background: transparent; color: #00ff41; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+        button.submit-btn:hover { background: #00ff41; color: #000; }
+        .cursor { display: inline-block; width: 8px; height: 14px; background: #00ff41; margin-left: 5px; animation: blink 0.8s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useEffect, useRef, useState } = React;
+
+        const RadarLoader = ({ isFading }) => (
+            <div className={`loader-container ${isFading ? 'fade-out' : ''}`}>
+                <div className="loader">
+                    <span></span>
+                    {[1,2,3,4,5].map(i => <div key={i} id={`dot-${i}`} className="dot"></div>)}
+                </div>
+                <p style={{fontSize: '10px', marginTop: '20px', letterSpacing: '2px'}}>INITIALIZING_SECURE_NODE...</p>
+            </div>
+        );
+
+        const SubmitLoader = () => (
+            <div className="submit-loader-wrapper">
+                <div className="submit-loader-ring"></div>
+                <div className="letter-wrapper">
+                    {"Uploading".split("").map((l, i) => (
+                        <span key={i} className="loader-letter" style={{animationDelay: `${i*0.1}s`}}>{l}</span>
+                    ))}
+                </div>
+            </div>
+        );
+
+        const GridScan = () => {
+            const canvasRef = useRef(null);
+            useEffect(() => {
+                const canvas = canvasRef.current;
+                const ctx = canvas.getContext('2d');
+                let frame, scanPos = 0, direction = 1;
+                const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+                const draw = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    const step = canvas.width * 0.1;
+                    ctx.strokeStyle = "#1a2e1a"; ctx.lineWidth = 1;
+                    for (let x = 0; x < canvas.width; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+                    for (let y = 0; y < canvas.height; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+                    scanPos += 2 * direction;
+                    if (scanPos > canvas.height || scanPos < 0) direction *= -1;
+                    const gradient = ctx.createLinearGradient(0, scanPos-50, 0, scanPos+50);
+                    gradient.addColorStop(0, 'transparent'); gradient.addColorStop(0.5, "#45e058"); gradient.addColorStop(1, 'transparent');
+                    ctx.globalAlpha = 0.4; ctx.fillStyle = gradient; ctx.fillRect(0, scanPos-25, canvas.width, 50);
+                    ctx.globalAlpha = 1.0;
+                    frame = requestAnimationFrame(draw);
+                };
+                window.addEventListener('resize', resize); resize(); draw();
+                return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(frame); };
+            }, []);
+            return <canvas ref={canvasRef} className="background-layer" />;
+        };
+
+        const BinaryCursor = ({ children }) => {
+            const canvasRef = useRef(null);
+            const bitsRef = useRef([]);
+            useEffect(() => {
+                const canvas = canvasRef.current;
+                const ctx = canvas.getContext('2d');
+                const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+                const draw = (time) => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    bitsRef.current = bitsRef.current.filter(bit => {
+                        const elapsed = time - bit.start;
+                        if (elapsed > 800) return false;
+                        bit.y += bit.speed;
+                        ctx.fillStyle = `rgba(0, 255, 65, ${1 - elapsed / 800})`;
+                        ctx.font = "10px monospace"; ctx.fillText(bit.char, bit.x, bit.y);
+                        return true;
+                    });
+                    requestAnimationFrame(draw);
+                };
+                window.addEventListener('resize', resize); resize(); draw();
+                return () => window.removeEventListener('resize', resize);
+            }, []);
+            return (
+                <div onClick={(e) => {
+                    for(let i=0; i<10; i++) bitsRef.current.push({ x: e.clientX+(Math.random()-0.5)*15, y: e.clientY, char: Math.random()>0.5?"1":"0", speed: Math.random()*4+2, start: performance.now() });
+                }}>
+                    <canvas ref={canvasRef} style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 9999 }} />
+                    {children}
+                </div>
+            );
+        };
+
+        const FuzzyText = ({ text }) => {
+            const canvasRef = useRef(null);
+            useEffect(() => {
+                const canvas = canvasRef.current;
+                const ctx = canvas.getContext('2d');
+                const fontSize = 40;
+                ctx.font = `900 ${fontSize}px Courier New`;
+                const width = ctx.measureText(text).width + 80;
+                canvas.width = width; 
+                canvas.height = fontSize + 60; // Restored original height
+
+                const render = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.textBaseline = 'middle';
+                    ctx.font = `900 ${fontSize}px Courier New`; // Ensure font is set every frame
+                    for (let i = 0; i < 15; i++) {
+                        ctx.fillStyle = "rgba(0, 255, 65, 0.15)";
+                        ctx.fillText(text, 40 + (Math.random()-0.5)*14, canvas.height / 2 + (Math.random()-0.5)*4);
+                    }
+                    ctx.fillStyle = "#00ff41"; 
+                    ctx.fillText(text, 40, canvas.height / 2);
+                    requestAnimationFrame(render);
+                };
+                render();
+            }, [text]);
+            return <canvas ref={canvasRef} className="fuzzy-canvas" />;
+        };
+
+        const Typewriter = ({ message }) => {
+            const [text, setText] = useState('');
+            useEffect(() => {
+                let i = 0;
+                const timer = setInterval(() => {
+                    setText(message.substring(0, i)); i++;
+                    if (i > message.length) clearInterval(timer);
+                }, 50);
+                return () => clearInterval(timer);
+            }, [message]);
+            return <div className="typewriter">> {text}<span className="cursor"></span></div>;
+        };
+
+        const App = () => {
+            const [initLoading, setInitLoading] = useState(true);
+            const [isFading, setIsFading] = useState(false);
+            const [isUploading, setIsUploading] = useState(false);
+            const [done, setDone] = useState(false);
+
+            useEffect(() => {
+                const t1 = setTimeout(() => setIsFading(true), 2500);
+                const t2 = setTimeout(() => setInitLoading(false), 3300);
+                return () => { clearTimeout(t1); clearTimeout(t2); };
+            }, []);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setIsUploading(true);
+                setTimeout(() => { setIsUploading(false); setDone(true); }, 3000);
+            };
+
+            return (
+                <div>
+                    {initLoading && <RadarLoader isFading={isFading} />}
+                    
+                    <div style={{ visibility: initLoading ? 'hidden' : 'visible' }}>
+                        <BinaryCursor>
+                            <GridScan />
+                            <div className="main-layout">
+                                <FuzzyText text="NEBULA_HACK.SYS" />
+                                <Typewriter message="AUTHENTICATING_USER_NODE..." />
+                                
+                                <div className="window-container">
+                                    <div className="window-header">
+                                        <span>Registration_Protocol.exe</span>
+                                        <div className="window-controls"><div className="win-btn">_</div><div className="win-btn">□</div><div className="win-btn" onClick={() => setDone(false)}>X</div></div>
+                                    </div>
+                                    <div className="window-content">
+                                        {!done ? (
+                                            <form onSubmit={handleSubmit}>
+                                                <label>HACKER_ALIAS</label>
+                                                <input type="text" placeholder="root" required />
+                                                <label>NETWORK_IP (EMAIL)</label>
+                                                <input type="email" placeholder="hacker@nebula.net" required />
+                                                <label>EXPLOIT_TYPE</label>
+                                                <select required>
+                                                    <option value="">[SELECT_VECTOR]</option>
+                                                    <option>NEURAL_HIJACK</option>
+                                                    <option>KERNEL_OVERRIDE</option>
+                                                    <option>ENCRYPT_BREACH</option>
+                                                </select>
+
+                                                {isUploading ? <SubmitLoader /> : <button className="submit-btn" type="submit">UPLOAD_DATA</button>}
+                                            </form>
+                                        ) : (
+                                            <div style={{textAlign: 'center', padding: '10px'}}>
+                                                <h2 style={{borderBottom: '1px solid #00ff41', paddingBottom: '10px'}}>DATA_UPLOADED</h2>
+                                                <p style={{fontSize: '12px'}}>Your node has been successfully injected into the 2026 hackathon sequence.</p>
+                                                <button className="submit-btn" onClick={() => setDone(false)}>RE_INITIALIZE</button>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                                <p style={{fontSize: '9px', marginTop: '20px', color: '#004411'}}>LOG: Kernel v2.0.26 established... C:\> _</p>
+                            </div>
+                        </BinaryCursor>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

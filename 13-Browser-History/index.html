@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Project 13</p>
+                <h1>Browser History Simulator</h1>
+                <p class="lead">A cleaner front-end demo of stack-based browsing with visit, back, and quick current-page tracking.</p>
+            </div>
+            <div class="current-card">
+                <small>Current Page</small>
+                <strong id="currentPage"></strong>
+            </div>
+        </section>
+
+        <section class="panel controls">
+            <input id="urlInput" type="text" placeholder="Enter a URL like openai.com">
+            <button id="visitButton" type="button">Visit Page</button>
+            <button id="backButton" type="button" class="secondary">Go Back</button>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>History Stack</h2>
+                <span id="historyCount">0 pages</span>
+            </div>
+            <ol id="historyList" class="history-list"></ol>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

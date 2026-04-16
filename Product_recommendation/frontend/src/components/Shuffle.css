@@ -1,0 +1,56 @@
+.shuffle-parent {
+    display: inline-block;
+    white-space: normal;
+    word-wrap: break-word;
+    will-change: transform;
+    line-height: 1;
+    font-size: 4rem;
+    font-family: 'Press Start 2P', sans-serif;
+    text-transform: uppercase;
+    visibility: hidden;
+    color: inherit;
+}
+
+.shuffle-parent.is-ready {
+    visibility: visible;
+}
+
+.shuffle-char-wrapper {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: baseline;
+    position: relative;
+}
+
+.shuffle-char-wrapper>span {
+    display: inline-flex;
+    will-change: transform;
+}
+
+.shuffle-char {
+    line-height: 1;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Responsive sizes */
+@media (max-width: 768px) {
+    .shuffle-parent {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .shuffle-parent {
+        font-size: 1.5rem;
+    }
+}
+
+.shuffle-parent.shuffle-sm {
+    font-size: 1.5rem;
+    color: #000 !important;
+}
+
+.dark .shuffle-parent.shuffle-sm {
+    color: #fff !important;
+}

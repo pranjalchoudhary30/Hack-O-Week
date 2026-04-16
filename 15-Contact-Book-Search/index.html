@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Book Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Project 15</p>
+                <h1>Contact Book Search</h1>
+                <p class="lead">A polished contact dashboard with sorted listing, quick search, and easy data entry for your project demo.</p>
+            </div>
+            <div class="chip-box">
+                <span id="contactCount">0 Contacts</span>
+                <span id="matchCount">0 Matches</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <form id="contactForm" class="form-grid">
+                <input id="nameInput" type="text" placeholder="Contact name" required>
+                <input id="phoneInput" type="text" placeholder="Phone number" required>
+                <input id="cityInput" type="text" placeholder="City">
+                <button type="submit">Save Contact</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="toolbar">
+                <h2>Sorted Contacts</h2>
+                <input id="searchInput" type="text" placeholder="Search by name or city">
+            </div>
+            <div id="contactGrid" class="contact-grid"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
